@@ -19,7 +19,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixCats.url = "github:BirdeeHub/nixCats-nvim";
+    # nixCats.url = "github:BirdeeHub/nixCats-nvim";
+    nixCats.url = "github:saharshbhansali/nixCats-nvim"; #fixes the new .desktop
 
     # see :help nixCats.flake.inputs
     # If you want your plugin to be loaded by the standard overlay,
@@ -38,15 +39,6 @@
     # neovim-nightly-overlay = {
     #   url = "github:nix-community/neovim-nightly-overlay";
     # };
-
-    # "plugins-black-metal" = {
-    #   url = "github:metalelf0/black-metal-theme-neovim";
-    #   flake = false;
-    # };
-    # "plugins-neopywal" = {
-    #   url = "https://github.com/RedsXDD/neopywal.nvim/archive/refs/tags/v2.6.0.tar.gz";
-    #   flake = false;
-    # };
     "plugins-org-bullets" = {
       url = "github:nvim-orgmode/org-bullets.nvim";
       flake = false;
@@ -55,18 +47,6 @@
       url = "github:danilshvalov/org-modern.nvim";
       flake = false;
     };
-    "plugins-tmux-navigate" = {
-      url = "github:sunaku/tmux-navigate";
-      flake = false;
-    };
-    # "plugins-tfm" = {
-    #   url = "github:Rolv-Apneseth/tfm.nvim";
-    #   flake = false;
-    # };
-    # "plugins-denote" = {
-    #   url = "https://github.com/cvigilv/denote.nvim/archive/refs/tags/0.1.tar.gz";
-    #   flake = false;
-    # };
   };
 
   # see :help nixCats.flake.outputs
@@ -180,8 +160,8 @@
         ];
         nix = with pkgs; [
           nixd
-          # nixfmt
-          alejandra
+          nixfmt
+          # alejandra
         ];
         qml = with pkgs; [
           kdePackages.qtdeclarative
@@ -213,11 +193,6 @@
             nui-nvim
           ];
           extra = [
-            oil-nvim
-            canola-nvim
-            # nvim-web-devicons
-            # mini-icons
-            # mini-base16
           ];
         };
         # You can retreive information from the
@@ -231,8 +206,6 @@
           "dracula-vim" = dracula-vim;
           "dracula-nvim" = dracula-nvim;
           "gruvbox-material" = gruvbox-material;
-          # "emperor" = pkgs.neovimPlugins.black-metal;
-          # "immortal" = pkgs.neovimPlugins.black-metal;
           "onedark" = onedark-nvim;
           "catppuccin" = catppuccin-nvim;
           "catppuccin-mocha" = catppuccin-nvim;
@@ -240,7 +213,6 @@
           "tokyonight-day" = tokyonight-nvim;
           "miasma" = miasma-nvim;
           "kanagawa" = kanagawa-nvim;
-          # "neopywal" = pkgs.neovimPlugins.neopywal;
           "pywal" = pywal-nvim;
           "stylix" = mini-base16;
         });
@@ -273,14 +245,10 @@
         ];
         markdown = with pkgs.vimPlugins; [
           markdown-preview-nvim
-          render-markdown-nvim
+          # render-markdown-nvim
         ];
         neonixdev = with pkgs.vimPlugins; [
           lazydev-nvim
-        ];
-        notes = with pkgs.vimPlugins; [
-          obsidian-nvim
-          # neorg
         ];
         org = with pkgs.vimPlugins; [
           orgmode
@@ -295,28 +263,23 @@
             blink-cmp
             blink-compat
           ];
-          treesitter = with pkgs.vimPlugins; [
-            nvim-treesitter-textobjects
-            nvim-treesitter.withAllGrammars
-            # This is for if you only want some of the grammars
-            # (nvim-treesitter.withPlugins (
-            #   plugins:
-            #     with plugins; [
-            #       nix
-            #       lua
-            #       vim
-            #       regex
-            #       lua
-            #       bash
-            #       markdown
-            #       markdown_inline
-            #     ]
-            # ))
-          ];
-          # telescope = with pkgs.vimPlugins; [
-          #   telescope-fzf-native-nvim
-          #   telescope-ui-select-nvim
-          #   telescope-nvim
+          # treesitter = with pkgs.vimPlugins; [
+          #   nvim-treesitter-textobjects
+          #   nvim-treesitter.withAllGrammars
+          #   # This is for if you only want some of the grammars
+          #   # (nvim-treesitter.withPlugins (
+          #   #   plugins:
+          #   #     with plugins; [
+          #   #       nix
+          #   #       lua
+          #   #       vim
+          #   #       regex
+          #   #       lua
+          #   #       bash
+          #   #       markdown
+          #   #       markdown_inline
+          #   #     ]
+          #   # ))
           # ];
           navigation = with pkgs.vimPlugins; [
             # harpoon2
@@ -325,9 +288,6 @@
             # flit-nvim
             # flash-nvim
           ];
-          git = with pkgs.vimPlugins; [
-            neogit
-          ];
           mini = with pkgs.vimPlugins; [
             mini-nvim
             mini-base16
@@ -335,29 +295,15 @@
           ];
           always = with pkgs.vimPlugins; [
             nvim-lspconfig
-            # lualine-nvim
-            # bufferline-nvim
             vim-sleuth
             vim-eunuch
-            # snacks-nvim
-            # nui-nvim
-            # noice-nvim
           ];
           extra = with pkgs.vimPlugins; [
-            nvim-ufo
+            # nvim-ufo
             promise-async
-            nvim-highlight-colors
-            edgy-nvim
-            trouble-nvim
-            # fidget-nvim
-            # which-key-nvim
-            # undotree
             vim-startuptime
             img-clip-nvim
-            pkgs.vimPlugins.fff-nvim
-            flash-nvim
-            vim-tmux-navigator
-            pkgs.neovimPlugins.tmux-navigate
+            # pkgs.vimPlugins.fff-nvim
           ];
         };
       };
@@ -470,9 +416,9 @@
           # WARNING: MAKE SURE THESE DONT CONFLICT WITH OTHER INSTALLED PACKAGES ON YOUR PATH
           # That would result in a failed build, as nixos and home manager modules validate for collisions on your path
           aliases = [
-            "vi"
-            "vim"
-            # "nvim"
+            # "vi"
+            # "vim"
+            "nvim"
           ];
 
           # explained below in the `regularCats` package's definition
@@ -486,7 +432,6 @@
         # enable the categories you want from categoryDefinitions
         categories = {
           markdown = true;
-          notes = false;
           org = true;
           general = true;
           lint = true;

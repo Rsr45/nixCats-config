@@ -2,14 +2,9 @@ require('lze').load {
     {
         "conform.nvim",
         for_cat = 'format',
-        -- cmd = { "" },
-        -- event = "",
-        -- ft = "",
         keys = {
             { "<leader>cf", desc = "Format" },
-            { "<leader>lf", desc = "LSP: Format" },
         },
-        -- colorscheme = "",
         after = function(plugin)
             local conform = require("conform")
 
@@ -35,13 +30,6 @@ require('lze').load {
                     timeout_ms = 1000,
                 })
             end, { desc = "Format" })
-            vim.keymap.set({ "n", "v" }, "<leader>lf", function()
-                conform.format({
-                    lsp_fallback = true,
-                    async = false,
-                    timeout_ms = 1000,
-                })
-            end, { desc = "LSP: Format" })
         end,
     },
 }

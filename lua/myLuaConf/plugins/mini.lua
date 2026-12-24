@@ -6,22 +6,20 @@ return {
         lazy = false,
         dep_of = { "fff.nvim" },
         keys = {
-            { "<leader>ct", function() MiniTrailspace.trim() end,            desc = "Trim" },
-            { "<leader>cT", function() MiniTrailspace.trim_last_lines() end, desc = "Trim last lines" },
-            { "<leader>bd", mode = { "n" },                                  "<cmd>lua MiniBufremove.delete()<CR>",       desc = "Kill buffer" },
+            { "<leader>ct",      function() MiniTrailspace.trim() end,            desc = "Trim" },
+            { "<leader>cT",      function() MiniTrailspace.trim_last_lines() end, desc = "Trim last lines" },
+            { "<leader>bd",      mode = { "n" },                                  "<cmd>lua MiniBufremove.delete()<CR>",                       desc = "Kill buffer" },
 
             -- pick
-            { "<leader>fb", mode = { "n" },                                  "<cmd>lua MiniPick.builtin.buffers()<CR>",   desc = "Find Buffer", },
-            { "<leader>fs", mode = { "n" },                                  "<cmd>Pick buf_lines<CR>",                   desc = "File Grep", },
-            { "<leader>fg", mode = { "n" },                                  "<cmd>lua MiniPick.builtin.grep_live()<CR>", desc = "Grep", },
-            { "<leader>ff", mode = { "n" },                                  "<cmd>lua MiniPick.builtin.files()<CR>",     desc = "Find File", },
-            -- { "<leader>fF", mode = { "n" },                                  "<cmd>lua MiniPick.builtin.files({ dir = fn.expand('%:p:h') })<CR>", desc = "Find File", },
-            { "<leader>fe", mode = { "n" },                                  "<cmd>lua MiniFiles.open()<CR>",             desc = "File Ex", },
+            { "<leader>fb",      mode = { "n" },                                  "<cmd>lua MiniPick.builtin.buffers()<CR>",                   desc = "Find Buffer", },
+            { "<leader>fs",      mode = { "n" },                                  "<cmd>Pick buf_lines<CR>",                                   desc = "File Grep", },
+            { "<leader>fg",      mode = { "n" },                                  "<cmd>lua MiniPick.builtin.grep_live()<CR>",                 desc = "Grep", },
+            { "<leader><space>", mode = { "n" },                                  "<cmd>lua MiniPick.builtin.files()<CR>",                     desc = "Find File", },
+            { "<leader>fd",      mode = { "n" },                                  "<cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>", desc = "File Ex", },
         },
         after = function()
             require("mini.ai").setup()
             require("mini.align").setup()
-            -- require("mini.animate").setup()
             require("mini.pairs").setup()
 
 
@@ -76,20 +74,11 @@ return {
                     todo       = { pattern = '%f[%w]()TODO()%f[%W]', group = 'MiniHipatternsTodo' },
                     note       = { pattern = '%f[%w]()NOTE()%f[%W]', group = 'MiniHipatternsNote' },
 
-                    -- denote.el TODO find a better way to integrate the custom dired mod.
-                    identifier = { pattern = '@@[^==%--__]+', group = 'MiniHipatternsNote' },
-                    signature  = { pattern = '==[^@@%--__]+', group = 'MiniHipatternsFixme' },
-                    keywords   = { pattern = '__[^@@%--==]+', group = 'MiniHipatternsHack' },
-
                     -- Highlight hex color strings (`#292929`) using that color
                     hex_color  = hipatterns.gen_highlighter.hex_color(),
                     word_color = { pattern = '%S+', group = word_color_group },
                 },
             })
-
-            -- require("mini.colors").setup() -- Tweak and save any color scheme
-            -- require('mini.base16').setup() -- Base16 colorscheme creation
-            -- require("mini.hues").setup() -- Generate configurable color scheme
 
             require("mini.comment").setup()
             require("mini.completion").setup()
@@ -123,7 +112,6 @@ return {
 
 
 
-            -- require("mini.icons").setup()
             -- require("mini.indentscope").setup()
             -- require("mini.init").setup()
             -- require("mini.input").setup()
@@ -139,8 +127,10 @@ return {
 
             vim.keymap.set({ 'n', 'x', 'o' }, 'Ss',
                 function() MiniJump2d.start(MiniJump2d.builtin_opts.single_character) end)
-            vim.keymap.set({ 'n', 'x', 'o' }, 'Sw', function() MiniJump2d.start(MiniJump2d.builtin_opts.word_start) end)
-            vim.keymap.set({ 'n', 'x', 'o' }, 'Se', function() MiniJump2d.start(MiniJump2d.builtin_opts.line_start) end)
+            vim.keymap.set({ 'n', 'x', 'o' }, 'Sw',
+                function() MiniJump2d.start(MiniJump2d.builtin_opts.word_start) end)
+            vim.keymap.set({ 'n', 'x', 'o' }, 'Se',
+                function() MiniJump2d.start(MiniJump2d.builtin_opts.line_start) end)
 
             require("mini.keymap").setup()
             -- require("mini.map").setup()
@@ -444,8 +434,8 @@ return {
             end
 
             pick.registry["find_file"] = find_file
-            -- vim.keymap.set("n", "<Leader>ff", function() pick.registry.find_file() end)
-            -- vim.keymap.set("n", "<Leader>fF", function() pick.registry.find_file({ dir = fn.expand("%:p:h") }) end)
+            vim.keymap.set("n", "<Leader>ff", function() pick.registry.find_file() end)
+            vim.keymap.set("n", "<Leader>fF", function() pick.registry.find_file({ dir = fn.expand("%:p:h") }) end)
         end,
     },
     -- {
